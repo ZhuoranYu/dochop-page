@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DocHop: Benchmarking Out-of-domain Multi-hop Reasoning in Information-Dense Documents</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg:        #ffffff;
+      --surface:   #f7f8fa;
+      --border:    #e2e5ec;
+      --accent:    #2563eb;
+      --accent2:   #7c3aed;
+      --text:      #111827;
+      --muted:     #6b7280;
+      --light:     #f0f4ff;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 16px;
+      line-height: 1.7;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    section { padding: 64px 0; }
+    section + section { border-top: 1px solid var(--border); }
+
+    /* ===== HEADER ===== */
+    .hero {
+      padding: 80px 0 60px;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero h1 {
+      font-family: 'Source Serif 4', serif;
+      font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+      font-weight: 400;
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+      margin-bottom: 28px;
+      max-width: 800px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .authors {
+      font-size: 0.97rem;
+      color: var(--text);
+      margin-bottom: 6px;
+      line-height: 2;
+    }
+
+    .authors a {
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .authors a:hover { color: var(--accent); }
+
+    sup {
+      font-size: 0.7em;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .affiliations {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+      line-height: 1.8;
+    }
+
+    .corresponding {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 32px;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 20px;
+      border-radius: 6px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      border: 1px solid var(--accent);
+    }
+    .btn-primary:hover { background: #1d4ed8; }
+
+    .btn-secondary {
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* ===== SECTION HEADING ===== */
+    h2 {
+      font-family: 'Source Serif 4', serif;
+      font-size: 1.7rem;
+      font-weight: 400;
+      margin-bottom: 24px;
+      letter-spacing: -0.01em;
+    }
+
+    /* ===== OVERVIEW ===== */
+    .overview-text {
+      font-size: 1rem;
+      color: #374151;
+      line-height: 1.85;
+      max-width: 800px;
+    }
+
+    .overview-placeholder {
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: 8px;
+      padding: 28px;
+      color: var(--muted);
+      font-style: italic;
+      font-size: 0.92rem;
+    }
+
+    /* ===== DATASET PREVIEW ===== */
+    .config-selector {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 24px;
+    }
+
+    .config-btn {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      padding: 5px 13px;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.13s;
+    }
+
+    .config-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .config-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    /* Carousel */
+    .carousel-wrapper {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .carousel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg);
+    }
+
+    .carousel-title {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .carousel-nav {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .nav-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      transition: all 0.13s;
+    }
+    .nav-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+    .nav-dots { display: flex; gap: 6px; align-items: center; }
+
+    .nav-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--border);
+      cursor: pointer;
+      transition: all 0.13s;
+    }
+    .nav-dot.active { background: var(--accent); width: 18px; border-radius: 3px; }
+
+    .example-content {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .example-panel { padding: 24px; }
+    .example-panel + .example-panel {
+      border-left: none;
+      border-top: 1px solid var(--border);
+    }
+
+    .panel-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 12px;
+    }
+
+    .example-img {
+      width: 100%;
+      border-radius: 6px;
+      background: #fff;
+      border: 1px solid var(--border);
+      overflow-y: auto;
+    }
+
+    .example-img img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* QA */
+    .example-qa {
+      padding: 16px 20px;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      background: var(--bg);
+    }
+
+    .qa-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 5px;
+    }
+
+    .qa-text { font-size: 0.875rem; color: var(--text); line-height: 1.55; }
+    .qa-text.answer { color: var(--accent); font-weight: 500; }
+
+    /* ===== LEADERBOARD ===== */
+    .leaderboard-placeholder {
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: 8px;
+      padding: 56px 32px;
+      text-align: center;
+      color: var(--muted);
+      font-style: italic;
+      font-size: 0.92rem;
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      padding: 36px 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.83rem;
+      border-top: 1px solid var(--border);
+    }
+
+    @media (max-width: 640px) {
+      .example-content { grid-template-columns: 1fr; }
+      .example-panel + .example-panel { border-left: none; border-top: 1px solid var(--border); }
+      .example-qa { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<div class="container">
+  <div class="hero">
+    <h1>DocHop: Benchmarking Out-of-domain Multi-hop Reasoning in Information-Dense Documents</h1>
+
+    <p class="authors">
+      <a href="#">Zhuoran Yu</a><sup>1</sup>,
+      <a href="#">Le Thien Phuc Nguyen</a><sup>1</sup>,
+      <a href="#">Jaden Park</a><sup>1</sup>,
+      <a href="#">Xinyi Gu</a><sup>2</sup>,
+      <a href="#">Zexue He</a><sup>3</sup>,
+      <a href="#">Soochahn Lee</a><sup>4</sup>,
+      <a href="#">Rogerio Feris</a><sup>5</sup>,
+      <a href="#">Yong Jae Lee</a><sup>1</sup>
+    </p>
+
+    <p class="affiliations">
+      <sup>1</sup>University of Wisconsin-Madison &nbsp;
+      <sup>2</sup>Massachusetts Institute of Technology &nbsp;
+      <sup>3</sup>Stanford University &nbsp;
+      <sup>4</sup>Kookmin University &nbsp;
+      <sup>5</sup>MIT-IBM Watson AI Lab
+    </p>
+
+    <p class="corresponding">Correspondence: zhuoran.yu@wisc.edu</p>
+
+    <div class="btn-row">
+      <a href="#" class="btn btn-primary">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+        arXiv
+      </a>
+      <a href="#" class="btn btn-secondary">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+        Code
+      </a>
+      <a href="#" class="btn btn-secondary">
+        <!-- HuggingFace icon -->
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z"/></svg>
+        Dataset
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- ===== OVERVIEW ===== -->
+<section>
+  <div class="container">
+    <h2>Overview</h2>
+    <p class="overview-text">
+      DocHop is designed to evaluate whether multimodal models can perform integrated chart–document reasoning rather than treating charts and text as separate sources of information. Each instance is built around a symbolic reasoning trace that specifies how candidate entities should be filtered and combined through multi-step constraints. The document narrative verbalizes this reasoning specification, while the charts provide the corresponding numerical evidence. Questions refer to a semantic reference label introduced in the narrative instead of directly naming the target entities, forcing models to first resolve the relevant entities from context and then retrieve or aggregate evidence from the charts. In this way, DocHop isolates a controlled out-of-domain reasoning challenge: using document context to determine which chart evidence is relevant and how it should be reasoned over.
+    </p>
+  </div>
+</section>
+
+<!-- ===== DATASET PREVIEW ===== -->
+<section>
+  <div class="container">
+    <h2>Dataset Preview</h2>
+
+    <div class="carousel-wrapper">
+      <div class="carousel-header">
+        <span class="carousel-title" id="carouselTitle">Example 1 of 10</span>
+        <div class="carousel-nav">
+          <button class="nav-btn" id="prevBtn">&#8592;</button>
+          <div class="nav-dots" id="navDots">
+            <div class="nav-dot active" data-idx="0"></div>
+            <div class="nav-dot" data-idx="1"></div>
+            <div class="nav-dot" data-idx="2"></div>
+            <div class="nav-dot" data-idx="3"></div>
+            <div class="nav-dot" data-idx="4"></div>
+            <div class="nav-dot" data-idx="5"></div>
+            <div class="nav-dot" data-idx="6"></div>
+            <div class="nav-dot" data-idx="7"></div>
+            <div class="nav-dot" data-idx="8"></div>
+            <div class="nav-dot" data-idx="9"></div>
+          </div>
+          <button class="nav-btn" id="nextBtn">&#8594;</button>
+        </div>
+      </div>
+
+      <div class="example-panel">
+        <div class="example-img">
+          <img id="pdfImg" alt="Document chart" />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== LEADERBOARD ===== -->
+<section id="leaderboard">
+  <div class="container">
+    <h2>Leaderboard</h2>
+    <style>
+
+
+      #leaderboard-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.85rem;
+      }
+      #leaderboard-table th {
+        background: var(--surface);
+        font-weight: 600;
+        font-size: 0.78rem;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: var(--muted);
+        padding: 10px 14px;
+        text-align: right;
+        border-bottom: 2px solid var(--border);
+        white-space: nowrap;
+      }
+      #leaderboard-table th:first-child { text-align: left; min-width: 220px; }
+      #leaderboard-table td {
+        padding: 9px 14px;
+        text-align: right;
+        border-bottom: 1px solid var(--border);
+        color: #374151;
+      }
+      #leaderboard-table td:first-child { text-align: left; }
+      #leaderboard-table tr:not(.row-human):hover td { background: var(--light); }
+      .row-human td { background: #f0fdf4; font-weight: 500; }
+      .row-human td:last-child { color: #16a34a; font-weight: 700; }
+      .overall-best { color: var(--accent) !important; font-weight: 700 !important; }
+
+      .model-name { font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; }
+      .model-cell { display: flex; align-items: center; gap: 8px; }
+
+      .tag {
+        display: inline-block;
+        font-size: 10px;
+        font-weight: 500;
+        padding: 2px 7px;
+        border-radius: 3px;
+        white-space: nowrap;
+        letter-spacing: 0.03em;
+      }
+      .tag-reasoning { background: #fef3c7; color: #92400e; }
+      .tag-proprietary { background: #ede9fe; color: #5b21b6; }
+      .tag-opensource { background: #dcfce7; color: #166534; }
+    </style>
+
+<div style="overflow-x: auto; border: 1px solid var(--border); border-radius: 10px;">
+      <table id="leaderboard-table">
+        <thead>
+          <tr>
+            <th>Model</th>
+            <th>Value Retrieval</th>
+            <th>Counting</th>
+            <th>Numeric Reasoning</th>
+            <th>Ranking</th>
+            <th>Hypothetical</th>
+            <th>Fact Checking</th>
+            <th>Overall</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="row-human">
+            <td><div class="model-cell"><span class="model-name">Human Eval</span></div></td>
+            <td>92.50</td><td>93.06</td><td>95.24</td><td>94.61</td><td>87.38</td><td>96.43</td><td>92.60</td>
+          </tr>
+          <tr data-tags="reasoning proprietary">
+            <td><div class="model-cell"><span class="model-name">GPT-5.2-Reasoning</span><span class="tag tag-reasoning">Reasoning</span><span class="tag tag-proprietary">Proprietary</span></div></td>
+            <td>62.94</td><td>65.23</td><td>47.50</td><td>54.92</td><td>59.87</td><td>70.98</td><td class="overall-best">60.18</td>
+          </tr>
+          <tr data-tags="reasoning proprietary">
+            <td><div class="model-cell"><span class="model-name">Gemini-2.5-Pro-Reasoning</span><span class="tag tag-reasoning">Reasoning</span><span class="tag tag-proprietary">Proprietary</span></div></td>
+            <td>50.16</td><td>53.31</td><td>32.50</td><td>46.67</td><td>41.42</td><td>41.96</td><td>44.24</td>
+          </tr>
+          <tr data-tags="proprietary">
+            <td><div class="model-cell"><span class="model-name">GPT-5.2</span><span class="tag tag-proprietary">Proprietary</span></div></td>
+            <td>34.50</td><td>47.02</td><td>20.31</td><td>30.48</td><td>33.01</td><td>48.58</td><td>35.55</td>
+          </tr>
+          <tr data-tags="reasoning proprietary">
+            <td><div class="model-cell"><span class="model-name">Gemini-2.5-Flash-Reasoning</span><span class="tag tag-reasoning">Reasoning</span><span class="tag tag-proprietary">Proprietary</span></div></td>
+            <td>40.58</td><td>48.26</td><td>18.75</td><td>37.14</td><td>30.74</td><td>48.26</td><td>36.67</td>
+          </tr>
+          <tr data-tags="reasoning proprietary">
+            <td><div class="model-cell"><span class="model-name">GPT-5-mini-Reasoning</span><span class="tag tag-reasoning">Reasoning</span><span class="tag tag-proprietary">Proprietary</span></div></td>
+            <td>33.47</td><td>30.46</td><td>14.37</td><td>37.14</td><td>28.16</td><td>58.99</td><td>33.48</td>
+          </tr>
+          <tr data-tags="proprietary">
+            <td><div class="model-cell"><span class="model-name">Gemini-2.5-Flash</span><span class="tag tag-proprietary">Proprietary</span></div></td>
+            <td>32.91</td><td>31.46</td><td>14.69</td><td>32.70</td><td>29.45</td><td>40.06</td><td>30.17</td>
+          </tr>
+          <tr data-tags="proprietary">
+            <td><div class="model-cell"><span class="model-name">GPT-5-mini</span><span class="tag tag-proprietary">Proprietary</span></div></td>
+            <td>25.24</td><td>20.53</td><td>10.62</td><td>32.06</td><td>21.36</td><td>51.10</td><td>26.87</td>
+          </tr>
+          <tr data-tags="opensource">
+            <td><div class="model-cell"><span class="model-name">Qwen-2.5-VL-7B</span><span class="tag tag-opensource">Open-Source</span></div></td>
+            <td>18.53</td><td>21.85</td><td>6.25</td><td>25.08</td><td>17.15</td><td>41.64</td><td>21.75</td>
+          </tr>
+          <tr data-tags="proprietary">
+            <td><div class="model-cell"><span class="model-name">Claude-4.5-Sonnet</span><span class="tag tag-proprietary">Proprietary</span></div></td>
+            <td>18.53</td><td>29.14</td><td>4.37</td><td>13.65</td><td>15.53</td><td>38.17</td><td>19.83</td>
+          </tr>
+          <tr data-tags="opensource">
+            <td><div class="model-cell"><span class="model-name">Qwen3-VL-8B</span><span class="tag tag-opensource">Open-Source</span></div></td>
+            <td>15.65</td><td>16.89</td><td>7.81</td><td>15.24</td><td>18.77</td><td>47.95</td><td>20.42</td>
+          </tr>
+          <tr data-tags="opensource">
+            <td><div class="model-cell"><span class="model-name">Molmo-7B-D-0934</span><span class="tag tag-opensource">Open-Source</span></div></td>
+            <td>15.65</td><td>22.52</td><td>5.63</td><td>12.70</td><td>12.94</td><td>44.16</td><td>18.92</td>
+          </tr>
+          <tr data-tags="opensource">
+            <td><div class="model-cell"><span class="model-name">Molmo-7B-O-0934</span><span class="tag tag-opensource">Open-Source</span></div></td>
+            <td>9.90</td><td>24.50</td><td>2.50</td><td>14.29</td><td>15.53</td><td>46.06</td><td>18.76</td>
+          </tr>
+          <tr data-tags="opensource">
+            <td><div class="model-cell"><span class="model-name">InternVL-3.5-8B</span><span class="tag tag-opensource">Open-Source</span></div></td>
+            <td>7.03</td><td>11.92</td><td>3.44</td><td>11.11</td><td>13.59</td><td>49.21</td><td>16.10</td>
+          </tr>
+          <tr data-tags="opensource">
+            <td><div class="model-cell"><span class="model-name">Ovis1.6-Gemma2-9B</span><span class="tag tag-opensource">Open-Source</span></div></td>
+            <td>4.47</td><td>14.24</td><td>1.56</td><td>6.35</td><td>11.00</td><td>49.84</td><td>14.61</td>
+          </tr>
+          <tr data-tags="opensource">
+            <td><div class="model-cell"><span class="model-name">LLaVA-Next-LLaMA3-8B</span><span class="tag tag-opensource">Open-Source</span></div></td>
+            <td>0.00</td><td>8.94</td><td>0.31</td><td>0.00</td><td>11.00</td><td>46.37</td><td>11.14</td>
+          </tr>
+          <tr data-tags="proprietary">
+            <td><div class="model-cell"><span class="model-name">Claude-3.7-Sonnet</span><span class="tag tag-proprietary">Proprietary</span></div></td>
+            <td>3.83</td><td>3.64</td><td>3.12</td><td>12.06</td><td>10.36</td><td>28.39</td><td>10.29</td>
+          </tr>
+          <tr data-tags="opensource">
+            <td><div class="model-cell"><span class="model-name">IDEFICS3-LLaMA3-8B</span><span class="tag tag-opensource">Open-Source</span></div></td>
+            <td>4.79</td><td>15.89</td><td>1.25</td><td>0.32</td><td>7.44</td><td>21.14</td><td>8.42</td>
+          </tr>
+          <tr data-tags="opensource">
+            <td><div class="model-cell"><span class="model-name">IDEFICS2-8B</span><span class="tag tag-opensource">Open-Source</span></div></td>
+            <td>1.28</td><td>2.65</td><td>0.94</td><td>0.32</td><td>8.74</td><td>31.23</td><td>7.57</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONTACT ===== -->
+<section>
+  <div class="container">
+    <h2>Contact</h2>
+    <p style="color: #374151; font-size: 1rem; line-height: 1.85; max-width: 700px;">
+      We welcome feedback, suggestions, and questions about DocHop. If you encounter any issues with the benchmark or are interested in collaboration, feel free to reach out at <a href="mailto:zhuoran.yu@wisc.edu" style="color: var(--accent); text-decoration: none;">zhuoran.yu@wisc.edu</a>.
+    </p>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="container">
+    <p>DocHop · University of Wisconsin-Madison · 2026</p>
+  </div>
+</footer>
+
+<script>
+  const TOTAL = 10;
+  let currentIdx = 0;
+  let timer = null;
+
+  function render() {
+    document.getElementById("pdfImg").src = `images/example-${currentIdx + 1}.png`;
+    document.getElementById("carouselTitle").textContent = `Example ${currentIdx + 1} of ${TOTAL}`;
+    document.querySelectorAll(".nav-dot").forEach((d, i) =>
+      d.classList.toggle("active", i === currentIdx));
+  }
+
+  function next() {
+    currentIdx = (currentIdx + 1) % TOTAL;
+    render();
+  }
+
+  function prev() {
+    currentIdx = (currentIdx - 1 + TOTAL) % TOTAL;
+    render();
+  }
+
+  function startTimer() {
+    clearInterval(timer);
+    timer = setInterval(next, 3000);
+  }
+
+  document.getElementById("prevBtn").addEventListener("click", () => {
+    prev(); startTimer();
+  });
+
+  document.getElementById("nextBtn").addEventListener("click", () => {
+    next(); startTimer();
+  });
+
+  document.getElementById("navDots").addEventListener("click", (e) => {
+    const dot = e.target.closest(".nav-dot");
+    if (!dot) return;
+    currentIdx = parseInt(dot.dataset.idx);
+    render(); startTimer();
+  });
+
+  window.addEventListener('load', () => {
+    render();
+    startTimer();
+  });
+</script>
+</body>
+</html>
