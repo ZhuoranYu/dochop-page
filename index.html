@@ -355,11 +355,11 @@
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
         arXiv
       </a>
-      <a href="#" class="btn btn-secondary">
+      <a href="https://github.com/ZhuoranYu/dochop-vlmevalkit" class="btn btn-secondary">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
         Code
       </a>
-      <a href="#" class="btn btn-secondary">
+      <a href="https://huggingface.co/datasets/zhuoranyu336/dochop" class="btn btn-secondary">
         <!-- HuggingFace icon -->
         <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z"/></svg>
         Dataset
@@ -484,79 +484,91 @@
         <tbody>
           <tr class="row-human">
             <td><div class="model-cell"><span class="model-name">Human Eval</span></div></td>
-            <td>92.50</td><td>93.06</td><td>95.24</td><td>94.61</td><td>87.38</td><td>96.43</td><td>92.60</td>
+            <td>95.36</td><td>94.15</td><td>95.53</td><td>93.56</td><td>86.54</td><td>96.67</td><td>93.29</td>
           </tr>
           <tr data-tags="reasoning proprietary">
             <td><div class="model-cell"><span class="model-name">GPT-5.2-Reasoning</span><span class="tag tag-reasoning">Reasoning</span><span class="tag tag-proprietary">Proprietary</span></div></td>
-            <td>62.94</td><td>65.23</td><td>47.50</td><td>54.92</td><td>59.87</td><td>70.98</td><td class="overall-best">60.18</td>
+            <td>66.56</td><td>67.84</td><td>46.93</td><td>60.77</td><td>58.70</td><td>78.79</td><td class="overall-best">62.83</td>
           </tr>
           <tr data-tags="reasoning proprietary">
             <td><div class="model-cell"><span class="model-name">Gemini-2.5-Pro-Reasoning</span><span class="tag tag-reasoning">Reasoning</span><span class="tag tag-proprietary">Proprietary</span></div></td>
-            <td>50.16</td><td>53.31</td><td>32.50</td><td>46.67</td><td>41.42</td><td>41.96</td><td>44.24</td>
+            <td>41.39</td><td>49.12</td><td>17.60</td><td>39.55</td><td>35.73</td><td>63.33</td><td>40.60</td>
           </tr>
           <tr data-tags="proprietary">
             <td><div class="model-cell"><span class="model-name">GPT-5.2</span><span class="tag tag-proprietary">Proprietary</span></div></td>
-            <td>34.50</td><td>47.02</td><td>20.31</td><td>30.48</td><td>33.01</td><td>48.58</td><td>35.55</td>
+            <td>40.73</td><td>56.14</td><td>19.83</td><td>37.30</td><td>35.50</td><td>55.15</td><td>40.36</td>
           </tr>
           <tr data-tags="reasoning proprietary">
             <td><div class="model-cell"><span class="model-name">Gemini-2.5-Flash-Reasoning</span><span class="tag tag-reasoning">Reasoning</span><span class="tag tag-proprietary">Proprietary</span></div></td>
-            <td>40.58</td><td>48.26</td><td>18.75</td><td>37.14</td><td>30.74</td><td>48.26</td><td>36.67</td>
+            <td>35.10</td><td>40.94</td><td>11.17</td><td>28.62</td><td>22.27</td><td>58.48</td><td>32.02</td>
           </tr>
           <tr data-tags="reasoning proprietary">
             <td><div class="model-cell"><span class="model-name">GPT-5-mini-Reasoning</span><span class="tag tag-reasoning">Reasoning</span><span class="tag tag-proprietary">Proprietary</span></div></td>
-            <td>33.47</td><td>30.46</td><td>14.37</td><td>37.14</td><td>28.16</td><td>58.99</td><td>33.48</td>
+            <td>29.14</td><td>23.68</td><td>9.50</td><td>31.19</td><td>23.67</td><td>55.76</td><td>28.25</td>
           </tr>
           <tr data-tags="proprietary">
             <td><div class="model-cell"><span class="model-name">Gemini-2.5-Flash</span><span class="tag tag-proprietary">Proprietary</span></div></td>
-            <td>32.91</td><td>31.46</td><td>14.69</td><td>32.70</td><td>29.45</td><td>40.06</td><td>30.17</td>
-          </tr>
-          <tr data-tags="proprietary">
-            <td><div class="model-cell"><span class="model-name">GPT-5-mini</span><span class="tag tag-proprietary">Proprietary</span></div></td>
-            <td>25.24</td><td>20.53</td><td>10.62</td><td>32.06</td><td>21.36</td><td>51.10</td><td>26.87</td>
+            <td>27.15</td><td>25.73</td><td>8.94</td><td>28.30</td><td>16.94</td><td>46.36</td><td>24.88</td>
           </tr>
           <tr data-tags="opensource">
-            <td><div class="model-cell"><span class="model-name">Qwen-2.5-VL-7B</span><span class="tag tag-opensource">Open-Source</span></div></td>
-            <td>18.53</td><td>21.85</td><td>6.25</td><td>25.08</td><td>17.15</td><td>41.64</td><td>21.75</td>
-          </tr>
-          <tr data-tags="proprietary">
-            <td><div class="model-cell"><span class="model-name">Claude-4.5-Sonnet</span><span class="tag tag-proprietary">Proprietary</span></div></td>
-            <td>18.53</td><td>29.14</td><td>4.37</td><td>13.65</td><td>15.53</td><td>38.17</td><td>19.83</td>
+            <td><div class="model-cell"><span class="model-name">Qwen-2.5-VL-72B</span><span class="tag tag-opensource">Open-Source</span></div></td>
+            <td>23.84</td><td>26.32</td><td>7.82</td><td>25.08</td><td>17.87</td><td>48.79</td><td>24.40</td>
           </tr>
           <tr data-tags="opensource">
             <td><div class="model-cell"><span class="model-name">Qwen3-VL-8B</span><span class="tag tag-opensource">Open-Source</span></div></td>
-            <td>15.65</td><td>16.89</td><td>7.81</td><td>15.24</td><td>18.77</td><td>47.95</td><td>20.42</td>
+            <td>16.89</td><td>22.51</td><td>10.61</td><td>32.15</td><td>16.47</td><td>49.70</td><td>24.16</td>
           </tr>
           <tr data-tags="opensource">
-            <td><div class="model-cell"><span class="model-name">Molmo-7B-D-0934</span><span class="tag tag-opensource">Open-Source</span></div></td>
-            <td>15.65</td><td>22.52</td><td>5.63</td><td>12.70</td><td>12.94</td><td>44.16</td><td>18.92</td>
+            <td><div class="model-cell"><span class="model-name">Qwen-2.5-VL-32B</span><span class="tag tag-opensource">Open-Source</span></div></td>
+            <td>21.85</td><td>19.01</td><td>6.70</td><td>22.51</td><td>16.47</td><td>47.27</td><td>21.79</td>
           </tr>
           <tr data-tags="opensource">
-            <td><div class="model-cell"><span class="model-name">Molmo-7B-O-0934</span><span class="tag tag-opensource">Open-Source</span></div></td>
-            <td>9.90</td><td>24.50</td><td>2.50</td><td>14.29</td><td>15.53</td><td>46.06</td><td>18.76</td>
+            <td><div class="model-cell"><span class="model-name">Qwen-2.5-VL-7B</span><span class="tag tag-opensource">Open-Source</span></div></td>
+            <td>16.89</td><td>13.74</td><td>4.19</td><td>24.12</td><td>12.06</td><td>46.97</td><td>19.05</td>
+          </tr>
+          <tr data-tags="proprietary">
+            <td><div class="model-cell"><span class="model-name">Claude-4.5-Sonnet</span><span class="tag tag-proprietary">Proprietary</span></div></td>
+            <td>4.64</td><td>28.65</td><td>2.51</td><td>7.72</td><td>10.44</td><td>55.15</td><td>17.94</td>
+          </tr>
+          <tr data-tags="opensource">
+            <td><div class="model-cell"><span class="model-name">Molmo-7B-O-0924</span><span class="tag tag-opensource">Open-Source</span></div></td>
+            <td>4.30</td><td>23.98</td><td>2.51</td><td>12.22</td><td>11.60</td><td>46.97</td><td>16.73</td>
+          </tr>
+          <tr data-tags="proprietary">
+            <td><div class="model-cell"><span class="model-name">Claude-4.5-Haiku</span><span class="tag tag-proprietary">Proprietary</span></div></td>
+            <td>2.98</td><td>19.01</td><td>1.96</td><td>4.82</td><td>11.37</td><td>58.79</td><td>16.35</td>
+          </tr>
+          <tr data-tags="opensource">
+            <td><div class="model-cell"><span class="model-name">Molmo-7B-D-0924</span><span class="tag tag-opensource">Open-Source</span></div></td>
+            <td>9.93</td><td>21.05</td><td>2.23</td><td>13.18</td><td>10.21</td><td>41.52</td><td>16.01</td>
+          </tr>
+          <tr data-tags="opensource">
+            <td><div class="model-cell"><span class="model-name">InternVL-3.5-38B</span><span class="tag tag-opensource">Open-Source</span></div></td>
+            <td>4.97</td><td>21.93</td><td>4.19</td><td>3.86</td><td>9.05</td><td>50.61</td><td>15.57</td>
+          </tr>
+          <tr data-tags="opensource">
+            <td><div class="model-cell"><span class="model-name">InternVL-3.5-30B-A3B</span><span class="tag tag-opensource">Open-Source</span></div></td>
+            <td>2.32</td><td>19.30</td><td>2.79</td><td>2.89</td><td>11.83</td><td>49.39</td><td>14.75</td>
           </tr>
           <tr data-tags="opensource">
             <td><div class="model-cell"><span class="model-name">InternVL-3.5-8B</span><span class="tag tag-opensource">Open-Source</span></div></td>
-            <td>7.03</td><td>11.92</td><td>3.44</td><td>11.11</td><td>13.59</td><td>49.21</td><td>16.10</td>
-          </tr>
-          <tr data-tags="opensource">
-            <td><div class="model-cell"><span class="model-name">Ovis1.6-Gemma2-9B</span><span class="tag tag-opensource">Open-Source</span></div></td>
-            <td>4.47</td><td>14.24</td><td>1.56</td><td>6.35</td><td>11.00</td><td>49.84</td><td>14.61</td>
+            <td>3.31</td><td>10.23</td><td>1.96</td><td>4.82</td><td>8.58</td><td>53.03</td><td>13.45</td>
           </tr>
           <tr data-tags="opensource">
             <td><div class="model-cell"><span class="model-name">LLaVA-Next-LLaMA3-8B</span><span class="tag tag-opensource">Open-Source</span></div></td>
-            <td>0.00</td><td>8.94</td><td>0.31</td><td>0.00</td><td>11.00</td><td>46.37</td><td>11.14</td>
-          </tr>
-          <tr data-tags="proprietary">
-            <td><div class="model-cell"><span class="model-name">Claude-3.7-Sonnet</span><span class="tag tag-proprietary">Proprietary</span></div></td>
-            <td>3.83</td><td>3.64</td><td>3.12</td><td>12.06</td><td>10.36</td><td>28.39</td><td>10.29</td>
+            <td>0.00</td><td>9.65</td><td>0.56</td><td>0.00</td><td>8.82</td><td>49.09</td><td>11.33</td>
           </tr>
           <tr data-tags="opensource">
             <td><div class="model-cell"><span class="model-name">IDEFICS3-LLaMA3-8B</span><span class="tag tag-opensource">Open-Source</span></div></td>
-            <td>4.79</td><td>15.89</td><td>1.25</td><td>0.32</td><td>7.44</td><td>21.14</td><td>8.42</td>
+            <td>7.62</td><td>9.36</td><td>1.96</td><td>3.86</td><td>5.57</td><td>37.27</td><td>10.66</td>
+          </tr>
+          <tr data-tags="opensource">
+            <td><div class="model-cell"><span class="model-name">Ovis1.6-Gemma2-9B</span><span class="tag tag-opensource">Open-Source</span></div></td>
+            <td>1.32</td><td>8.48</td><td>0.28</td><td>1.93</td><td>7.89</td><td>43.94</td><td>10.56</td>
           </tr>
           <tr data-tags="opensource">
             <td><div class="model-cell"><span class="model-name">IDEFICS2-8B</span><span class="tag tag-opensource">Open-Source</span></div></td>
-            <td>1.28</td><td>2.65</td><td>0.94</td><td>0.32</td><td>8.74</td><td>31.23</td><td>7.57</td>
+            <td>2.32</td><td>4.39</td><td>1.40</td><td>1.61</td><td>8.12</td><td>35.45</td><td>8.87</td>
           </tr>
         </tbody>
       </table>
